@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Task Management System</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <h2>Task Manager</h2>
+
+        <ul>
+
+            <li>
+                <a href="#dashboard">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="#mytasks">
+                    <i class="fa-solid fa-list-check"></i>
+                    My Tasks
+                </a>
+            </li>
+
+            <li>
+                <a href="#progress">
+                    <i class="fa-solid fa-chart-simple"></i>
+                    Progress
+                </a>
+            </li>
+
+            <li>
+                <a href="#settings">
+                    <i class="fa-solid fa-gear"></i>
+                    Settings
+                </a>
+            </li>
+
+        </ul>
+
+        <button id="logoutBtn" class="logout-btn">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Logout
+
+        </button>
+
+    </aside>
+
+    <!-- Main -->
+
+    <main class="main">
+                <!-- ==========================
+             Navbar
+        =========================== -->
+
+        <header class="navbar">
+
+            <h1>Dashboard</h1>
+
+            <div class="nav-right">
+
+                <span id="welcomeUser">
+                    Welcome, Admin
+                </span>
+
+                <button id="darkModeBtn">
+
+                    <i class="fa-solid fa-moon"></i>
+
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- ==========================
+             Dashboard Cards
+        =========================== -->
+
+        <section class="cards" id="dashboard">
+
+            <div class="card">
+
+                <h3>Total Tasks</h3>
+
+                <h2 id="totalTasks">0</h2>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Completed</h3>
+
+                <h2 id="completedTasks">0</h2>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Pending</h3>
+
+                <h2 id="pendingTasks">0</h2>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================
+             Progress Section
+        =========================== -->
+
+        <section
+            class="progress-section"
+            id="progress">
+
+            <h3>Task Progress</h3>
+
+            <div class="progress-bar">
+
+                <div id="progressFill"></div>
+
+            </div>
+
+            <p id="progressText">
+
+                0% Completed
+
+            </p>
+
+        </section>
+                <!-- ==========================
+             Add Task Section
+        =========================== -->
+
+        <section class="task-form" id="addtask">
+
+            <h2>Add New Task</h2>
+
+            <form id="taskForm">
+
+                <input
+                    type="text"
+                    id="taskTitle"
+                    placeholder="Enter Task Title"
+                    required>
+
+                <textarea
+                    id="taskDescription"
+                    placeholder="Enter Task Description"
+                    rows="4"></textarea>
+
+                <select id="priority">
+
+                    <option value="High">🔴 High Priority</option>
+
+                    <option value="Medium">🟡 Medium Priority</option>
+
+                    <option value="Low">🟢 Low Priority</option>
+
+                </select>
+
+                <input
+                    type="date"
+                    id="dueDate"
+                    required>
+
+                <button type="submit">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Add Task
+
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- ==========================
+             Search & Filter
+        =========================== -->
+
+        <section class="search-filter">
+
+            <input
+                type="text"
+                id="searchTask"
+                placeholder="🔍 Search Task">
+
+            <select id="filterTask">
+
+                <option value="All">All Tasks</option>
+
+                <option value="Pending">Pending</option>
+
+                <option value="Completed">Completed</option>
+
+            </select>
+
+        </section>
+                <!-- ==========================
+             My Tasks
+        =========================== -->
+
+        <section class="task-list" id="mytasks">
+
+            <h2>My Tasks</h2>
+
+            <div id="taskContainer">
+
+                <!-- Tasks will be displayed here by JavaScript -->
+
+            </div>
+
+        </section>
+
+        <!-- ==========================
+             Settings
+        =========================== -->
+
+        <section class="task-form" id="settings">
+
+            <h2>Settings</h2>
+
+            <div class="settings-box">
+
+                <p><strong>Current User:</strong>
+                    <span id="currentUser">Admin</span>
+                </p>
+
+                <br>
+
+                <button
+                    type="button"
+                    id="darkModeBtn2"
+                    onclick="document.getElementById('darkModeBtn').click();">
+
+                    🌙 Toggle Dark Mode
+
+                </button>
+
+                <br><br>
+
+                <button
+                    type="button"
+                    onclick="clearCompletedTasks();">
+
+                    🗑 Clear Completed Tasks
+
+                </button>
+
+                <br><br>
+
+                <button
+                    type="button"
+                    onclick="localStorage.clear(); location.reload();">
+
+                    🧹 Clear All Data
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- ==========================
+     JavaScript Files
+========================== -->
+
+<script src="js/storage.js"></script>
+<script src="js/validation.js"></script>
+<script src="js/task.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,208 @@
+/* ==========================================
+   responsive.css
+   Smart Task Management System
+========================================== */
+
+/* Large Tablets */
+@media (max-width: 1024px) {
+
+    .sidebar{
+        width:220px;
+    }
+
+    .main{
+        padding:20px;
+    }
+
+    .cards{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    #taskContainer{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+
+    .container{
+        flex-direction:column;
+    }
+
+    .sidebar{
+        width:100%;
+        height:auto;
+        padding:20px;
+    }
+
+    .sidebar h2{
+        margin-bottom:20px;
+    }
+
+    .sidebar ul{
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:10px;
+    }
+
+    .sidebar ul li{
+        margin:0;
+    }
+
+    .sidebar ul li a{
+        padding:10px 15px;
+        font-size:15px;
+    }
+
+    .logout-btn{
+        margin-top:20px;
+        width:100%;
+    }
+
+    .main{
+        width:100%;
+        padding:20px;
+    }
+
+    .navbar{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+    }
+
+    .nav-right{
+        width:100%;
+        display:flex;
+        justify-content:space-between;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .search-filter{
+        flex-direction:column;
+    }
+
+    .search-filter input,
+    .search-filter select{
+        width:100%;
+    }
+
+    .task-form form{
+        gap:12px;
+    }
+
+    #taskContainer{
+        grid-template-columns:1fr;
+    }
+
+    .task-buttons{
+        flex-direction:column;
+    }
+
+    .task-buttons button{
+        width:100%;
+    }
+
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+
+    .main{
+        padding:15px;
+    }
+
+    .navbar h1{
+        font-size:24px;
+    }
+
+    .card{
+        padding:18px;
+    }
+
+    .card h2{
+        font-size:28px;
+    }
+
+    .task-form{
+        padding:18px;
+    }
+
+    .task-form h2{
+        font-size:22px;
+    }
+
+    .task-form input,
+    .task-form textarea,
+    .task-form select,
+    .task-form button{
+        font-size:15px;
+    }
+
+    .task-card{
+        padding:16px;
+    }
+
+    .task-card h3{
+        font-size:18px;
+    }
+
+    .task-card p{
+        font-size:14px;
+    }
+
+    .progress-bar{
+        height:16px;
+    }
+
+    #progressText{
+        font-size:14px;
+    }
+
+    #darkModeBtn{
+        width:40px;
+        height:40px;
+        font-size:16px;
+    }
+
+}
+
+/* Small Mobile */
+@media (max-width: 400px) {
+
+    .sidebar h2{
+        font-size:22px;
+    }
+
+    .navbar h1{
+        font-size:20px;
+    }
+
+    .card h2{
+        font-size:24px;
+    }
+
+    .task-form h2{
+        font-size:20px;
+    }
+
+    .task-card h3{
+        font-size:16px;
+    }
+
+    .task-buttons button{
+        font-size:13px;
+        padding:8px;
+    }
+
+    .search-filter input,
+    .search-filter select{
+        font-size:14px;
+    }
+
+}

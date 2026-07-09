@@ -1,0 +1,482 @@
+/* ===================================
+   dashboard.css
+   Smart Task Management System
+=================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f4f7fc;
+}
+
+/* ==========================
+   Main Layout
+========================== */
+
+.container{
+    display:flex;
+    min-height:100vh;
+}
+
+/* ==========================
+   Sidebar
+========================== */
+
+.sidebar{
+    width:250px;
+    background:#1f2937;
+    color:#fff;
+    padding:25px;
+    display:flex;
+    flex-direction:column;
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:35px;
+    font-size:28px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar ul li{
+    margin:18px 0;
+}
+
+.sidebar ul li a{
+    color:#fff;
+    text-decoration:none;
+    display:block;
+    padding:12px 15px;
+    border-radius:8px;
+    transition:.3s;
+    font-size:17px;
+}
+
+.sidebar ul li a i{
+    margin-right:10px;
+}
+
+.sidebar ul li a:hover{
+    background:#2563eb;
+}
+
+/* Logout Button */
+
+.logout-btn{
+    margin-top:auto;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#ef4444;
+    color:#fff;
+    cursor:pointer;
+    font-size:16px;
+    transition:.3s;
+}
+
+.logout-btn:hover{
+    background:#dc2626;
+}
+
+/* ==========================
+   Main Content
+========================== */
+
+.main{
+    flex:1;
+    padding:30px;
+}
+
+/* ==========================
+   Navbar
+========================== */
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.navbar h1{
+    color:#333;
+    font-size:32px;
+}
+
+.nav-right{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+#welcomeUser{
+    font-weight:600;
+    color:#444;
+}
+
+#darkModeBtn{
+    width:45px;
+    height:45px;
+    border:none;
+    border-radius:50%;
+    background:#2563eb;
+    color:#fff;
+    cursor:pointer;
+    font-size:18px;
+    transition:.3s;
+}
+
+#darkModeBtn:hover{
+    transform:rotate(180deg);
+}
+/* ==========================
+   Dashboard Cards
+========================== */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-bottom:30px;
+}
+
+.card{
+    background:#fff;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    text-align:center;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card h3{
+    color:#666;
+    margin-bottom:10px;
+    font-size:18px;
+}
+
+.card h2{
+    color:#2563eb;
+    font-size:35px;
+}
+
+/* ==========================
+   Progress Section
+========================== */
+
+.progress-section{
+    background:#fff;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    margin-bottom:30px;
+}
+
+.progress-section h3{
+    margin-bottom:15px;
+    color:#333;
+}
+
+.progress-bar{
+    width:100%;
+    height:20px;
+    background:#ddd;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+#progressFill{
+    width:0%;
+    height:100%;
+    background:#22c55e;
+    transition:width .5s ease;
+}
+
+#progressText{
+    margin-top:10px;
+    font-weight:600;
+    color:#444;
+}
+
+/* ==========================
+   Add Task Form
+========================== */
+
+.task-form{
+    background:#fff;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    margin-bottom:30px;
+}
+
+.task-form h2{
+    margin-bottom:20px;
+    color:#333;
+}
+
+.task-form form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.task-form input,
+.task-form textarea,
+.task-form select{
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:16px;
+    outline:none;
+}
+
+.task-form textarea{
+    resize:none;
+    height:100px;
+}
+
+.task-form input:focus,
+.task-form textarea:focus,
+.task-form select:focus{
+    border-color:#2563eb;
+}
+/* ==========================
+   Form Button
+========================== */
+
+.task-form button{
+    background:#2563eb;
+    color:#fff;
+    border:none;
+    padding:14px;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.task-form button:hover{
+    background:#1d4ed8;
+}
+
+/* ==========================
+   Search & Filter
+========================== */
+
+.search-filter{
+    display:flex;
+    gap:15px;
+    margin-bottom:30px;
+    flex-wrap:wrap;
+}
+
+.search-filter input,
+.search-filter select{
+    flex:1;
+    min-width:220px;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:16px;
+}
+
+/* ==========================
+   Task List
+========================== */
+
+.task-list h2{
+    margin-bottom:20px;
+    color:#333;
+}
+
+#taskContainer{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:20px;
+}
+
+.task-card{
+    background:#fff;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:.3s;
+}
+
+.task-card:hover{
+    transform:translateY(-5px);
+}
+
+.task-card h3{
+    color:#2563eb;
+    margin-bottom:10px;
+}
+
+.task-card p{
+    margin:8px 0;
+    color:#555;
+    line-height:1.6;
+}
+
+/* ==========================
+   Priority Badges
+========================== */
+
+.priority{
+    color:#fff;
+    padding:4px 10px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+}
+
+.priority.high{
+    background:#ef4444;
+}
+
+.priority.medium{
+    background:#f59e0b;
+}
+
+.priority.low{
+    background:#22c55e;
+}
+
+/* ==========================
+   Task Buttons
+========================== */
+
+.task-buttons{
+    display:flex;
+    gap:10px;
+    margin-top:18px;
+    flex-wrap:wrap;
+}
+
+.task-buttons button{
+    flex:1;
+    border:none;
+    padding:10px;
+    border-radius:8px;
+    cursor:pointer;
+    color:#fff;
+    font-size:14px;
+    transition:.3s;
+}
+
+.complete-btn{
+    background:#16a34a;
+}
+
+.complete-btn:hover{
+    background:#15803d;
+}
+
+.edit-btn{
+    background:#2563eb;
+}
+
+.edit-btn:hover{
+    background:#1d4ed8;
+}
+
+.delete-btn{
+    background:#dc2626;
+}
+
+.delete-btn:hover{
+    background:#b91c1c;
+}
+
+/* ==========================
+   Status Badge
+========================== */
+
+.status{
+    font-weight:600;
+    color:#16a34a;
+}
+
+/* ==========================
+   Dark Mode
+========================== */
+
+body.dark{
+    background:#111827;
+    color:#fff;
+}
+
+body.dark .main,
+body.dark .card,
+body.dark .task-card,
+body.dark .task-form,
+body.dark .progress-section{
+    background:#1f2937;
+    color:#fff;
+}
+
+body.dark .task-card p,
+body.dark .card h3,
+body.dark .progress-section h3,
+body.dark #progressText{
+    color:#d1d5db;
+}
+
+body.dark input,
+body.dark textarea,
+body.dark select{
+    background:#374151;
+    color:#fff;
+    border:1px solid #555;
+}
+
+body.dark .search-filter input,
+body.dark .search-filter select{
+    background:#374151;
+    color:#fff;
+}
+
+body.dark .navbar h1,
+body.dark #welcomeUser,
+body.dark .task-form h2,
+body.dark .task-list h2{
+    color:#fff;
+}
+
+/* ==========================
+   Smooth Animation
+========================== */
+
+.task-card,
+.card,
+.task-form,
+.progress-section{
+    animation:fadeIn .4s ease;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
